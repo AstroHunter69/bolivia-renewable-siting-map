@@ -1,0 +1,366 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bolivia Renewable Siting ML Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 32px; line-height: 1.45; color: #1f2933; }
+    h1, h2 { color: #111827; }
+    img { max-width: 100%; border: 1px solid #ddd; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; margin-bottom: 24px; }
+    th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    th { background: #f3f4f6; }
+    .note { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 14px; }
+  </style>
+</head>
+<body>
+  <h1>Bolivia Renewable Siting ML Report</h1>
+  <p class="note">Machine learning models were trained to rank candidate solar PV and wind sites across Bolivia using open resource, infrastructure, terrain, and environmental data. Labels are transparent domain-rule pseudo-labels, not historical project outcome labels.</p>
+  <h2>Suitability Maps</h2>
+  <img src="bolivia_ml_suitability_preview.png" alt="ML suitability maps" />
+  <h2>Opportunity Zones</h2>
+  <img src="bolivia_ml_opportunity_zones.png" alt="Opportunity zones" />
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>technology</th>
+      <th>zone_id</th>
+      <th>cell_count</th>
+      <th>centroid_lat</th>
+      <th>centroid_lon</th>
+      <th>median_score</th>
+      <th>max_score</th>
+      <th>median_dist_transmission_km</th>
+      <th>median_dist_road_km</th>
+      <th>median_pvout_gsa_kwh_kwp_year</th>
+      <th>median_wind_power_density_gwa_100m_w_m2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>solar</td>
+      <td>solar_zone_1</td>
+      <td>199</td>
+      <td>-21.312</td>
+      <td>-67.356</td>
+      <td>0.935</td>
+      <td>0.956</td>
+      <td>25.466</td>
+      <td>4.135</td>
+      <td>2282.438</td>
+      <td>175.420</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>wind_zone_1</td>
+      <td>62</td>
+      <td>-18.100</td>
+      <td>-64.060</td>
+      <td>0.566</td>
+      <td>0.746</td>
+      <td>37.444</td>
+      <td>3.894</td>
+      <td>1564.088</td>
+      <td>632.931</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>wind_zone_2</td>
+      <td>6</td>
+      <td>-16.809</td>
+      <td>-67.650</td>
+      <td>0.622</td>
+      <td>0.746</td>
+      <td>15.180</td>
+      <td>2.055</td>
+      <td>1947.394</td>
+      <td>834.853</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>wind_zone_3</td>
+      <td>123</td>
+      <td>-20.684</td>
+      <td>-66.709</td>
+      <td>0.545</td>
+      <td>0.746</td>
+      <td>29.526</td>
+      <td>6.139</td>
+      <td>2181.423</td>
+      <td>605.645</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>wind_zone_4</td>
+      <td>5</td>
+      <td>-15.698</td>
+      <td>-68.835</td>
+      <td>0.542</td>
+      <td>0.597</td>
+      <td>21.186</td>
+      <td>3.936</td>
+      <td>2062.755</td>
+      <td>574.146</td>
+    </tr>
+  </tbody>
+</table>
+  <h2>Model Diagnostics</h2>
+  <img src="bolivia_ml_model_diagnostics.png" alt="Model diagnostics" />
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>technology</th>
+      <th>target</th>
+      <th>model</th>
+      <th>train_rows</th>
+      <th>test_rows</th>
+      <th>train_r2</th>
+      <th>test_r2</th>
+      <th>test_mae</th>
+      <th>test_rmse</th>
+      <th>model_path</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>solar</td>
+      <td>solar_score_enhanced</td>
+      <td>RandomForestRegressor</td>
+      <td>7423</td>
+      <td>1856</td>
+      <td>0.9990</td>
+      <td>0.9976</td>
+      <td>0.0041</td>
+      <td>0.0063</td>
+      <td>/Users/emanuel/Documents/Codex/2026-06-15/i-d-like-to-work-on/work/solar-wind-siting-bolivia/models/solar_suitability_random_forest.joblib</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>wind_score_enhanced</td>
+      <td>RandomForestRegressor</td>
+      <td>7423</td>
+      <td>1856</td>
+      <td>0.9942</td>
+      <td>0.9903</td>
+      <td>0.0040</td>
+      <td>0.0073</td>
+      <td>/Users/emanuel/Documents/Codex/2026-06-15/i-d-like-to-work-on/work/solar-wind-siting-bolivia/models/wind_suitability_random_forest.joblib</td>
+    </tr>
+  </tbody>
+</table>
+  <h2>Sensitivity Analysis</h2>
+  <img src="bolivia_sensitivity_rank_stability.png" alt="Sensitivity rank stability" />
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>technology</th>
+      <th>scenario</th>
+      <th>top_50_overlap_with_ml</th>
+      <th>median_score_top_50</th>
+      <th>median_dist_transmission_km_top_50</th>
+      <th>median_dist_road_km_top_50</th>
+      <th>median_resource_top_50</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>solar</td>
+      <td>balanced</td>
+      <td>40</td>
+      <td>0.946</td>
+      <td>22.123</td>
+      <td>3.417</td>
+      <td>2306.587</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>resource_priority</td>
+      <td>33</td>
+      <td>0.949</td>
+      <td>40.249</td>
+      <td>3.678</td>
+      <td>2322.095</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>grid_priority</td>
+      <td>35</td>
+      <td>0.955</td>
+      <td>10.384</td>
+      <td>2.486</td>
+      <td>2290.636</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>environment_strict</td>
+      <td>39</td>
+      <td>0.952</td>
+      <td>22.123</td>
+      <td>3.305</td>
+      <td>2305.879</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>balanced</td>
+      <td>44</td>
+      <td>0.661</td>
+      <td>39.821</td>
+      <td>4.898</td>
+      <td>1029.493</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>resource_priority</td>
+      <td>47</td>
+      <td>0.598</td>
+      <td>42.201</td>
+      <td>6.509</td>
+      <td>1029.493</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>grid_priority</td>
+      <td>40</td>
+      <td>0.737</td>
+      <td>33.916</td>
+      <td>4.575</td>
+      <td>1013.581</td>
+    </tr>
+    <tr>
+      <td>wind</td>
+      <td>environment_strict</td>
+      <td>43</td>
+      <td>0.715</td>
+      <td>39.529</td>
+      <td>4.898</td>
+      <td>1029.493</td>
+    </tr>
+  </tbody>
+</table>
+  <h2>Example Site Explanations</h2>
+  <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>technology</th>
+      <th>rank</th>
+      <th>cell_id</th>
+      <th>centroid_lat</th>
+      <th>centroid_lon</th>
+      <th>ml_suitability_score</th>
+      <th>explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>solar</td>
+      <td>1</td>
+      <td>679</td>
+      <td>-22.401648</td>
+      <td>-67.612885</td>
+      <td>0.955720</td>
+      <td>High solar suitability driven by PVOUT 2354 kWh/kWp/year (resource percentile 99.9%), 39.9 km to transmission, 1.7 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>2</td>
+      <td>2910</td>
+      <td>-20.880472</td>
+      <td>-67.180988</td>
+      <td>0.955164</td>
+      <td>High solar suitability driven by PVOUT 2313 kWh/kWp/year (resource percentile 99.5%), 4.1 km to transmission, 0.2 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>3</td>
+      <td>943</td>
+      <td>-22.226926</td>
+      <td>-67.413498</td>
+      <td>0.955042</td>
+      <td>High solar suitability driven by PVOUT 2310 kWh/kWp/year (resource percentile 99.4%), 11.9 km to transmission, 0.5 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>4</td>
+      <td>681</td>
+      <td>-22.407071</td>
+      <td>-67.419177</td>
+      <td>0.954965</td>
+      <td>High solar suitability driven by PVOUT 2351 kWh/kWp/year (resource percentile 99.8%), 27.9 km to transmission, 2.7 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>5</td>
+      <td>941</td>
+      <td>-22.221551</td>
+      <td>-67.606960</td>
+      <td>0.954683</td>
+      <td>High solar suitability driven by PVOUT 2319 kWh/kWp/year (resource percentile 99.6%), 30.9 km to transmission, 1.2 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>6</td>
+      <td>2909</td>
+      <td>-20.878097</td>
+      <td>-67.276868</td>
+      <td>0.954363</td>
+      <td>High solar suitability driven by PVOUT 2304 kWh/kWp/year (resource percentile 99.3%), 0.7 km to transmission, 0.4 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>7</td>
+      <td>3694</td>
+      <td>-20.335086</td>
+      <td>-67.357310</td>
+      <td>0.953927</td>
+      <td>High solar suitability driven by PVOUT 2311 kWh/kWp/year (resource percentile 99.5%), 21.9 km to transmission, 2.2 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>8</td>
+      <td>678</td>
+      <td>-22.398851</td>
+      <td>-67.709717</td>
+      <td>0.953785</td>
+      <td>High solar suitability driven by PVOUT 2369 kWh/kWp/year (resource percentile 99.9%), 48.0 km to transmission, 3.3 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>9</td>
+      <td>3695</td>
+      <td>-20.337446</td>
+      <td>-67.261779</td>
+      <td>0.953755</td>
+      <td>High solar suitability driven by PVOUT 2308 kWh/kWp/year (resource percentile 99.4%), 21.5 km to transmission, 1.6 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>10</td>
+      <td>810</td>
+      <td>-22.311601</td>
+      <td>-67.609915</td>
+      <td>0.953730</td>
+      <td>High solar suitability driven by PVOUT 2306 kWh/kWp/year (resource percentile 99.4%), 34.3 km to transmission, 2.3 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>11</td>
+      <td>3696</td>
+      <td>-20.339754</td>
+      <td>-67.166236</td>
+      <td>0.953526</td>
+      <td>High solar suitability driven by PVOUT 2308 kWh/kWp/year (resource percentile 99.4%), 23.5 km to transmission, 1.0 km to major roads, and land suitability 1.00.</td>
+    </tr>
+    <tr>
+      <td>solar</td>
+      <td>12</td>
+      <td>3564</td>
+      <td>-20.427557</td>
+      <td>-67.264260</td>
+      <td>0.953526</td>
+      <td>High solar suitability driven by PVOUT 2305 kWh/kWp/year (resource percentile 99.3%), 11.5 km to transmission, 1.5 km to major roads, and land suitability 1.00.</td>
+    </tr>
+  </tbody>
+</table>
+  <p>Interactive map: <a href="index.html">open the HTML map</a>.</p>
+</body>
+</html>
