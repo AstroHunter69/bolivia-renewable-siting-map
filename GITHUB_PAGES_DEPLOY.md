@@ -11,14 +11,14 @@ gh auth login -h github.com -p https -w
 gh repo create bolivia-renewable-siting-map --public --source . --push
 gh api repos/:owner/bolivia-renewable-siting-map/pages \
   --method POST \
-  --field source.branch=main \
-  --field source.path=/
+  --field 'source[branch]=main' \
+  --field 'source[path]=/'
 ```
 
 The live map will be:
 
 ```text
-https://YOUR_USERNAME.github.io/bolivia-renewable-siting-map/
+https://astrohunter69.github.io/bolivia-renewable-siting-map/
 ```
 
 ## Option B: GitHub Website

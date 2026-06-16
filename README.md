@@ -14,10 +14,10 @@ distance to transmission and roads.
 
 ## Live Site
 
-After GitHub Pages is enabled, the map will be available at:
+Live map:
 
 ```text
-https://YOUR_USERNAME.github.io/bolivia-renewable-siting-map/
+https://astrohunter69.github.io/bolivia-renewable-siting-map/
 ```
 
 ## Files
